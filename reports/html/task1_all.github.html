@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<!--
+==============================================================================
+           "GitHub HTML5 Pandoc Template" v2.2 — by Tristano Ajmone
+==============================================================================
+Copyright © Tristano Ajmone, 2017-2020, MIT License (MIT). Project's home:
+
+- https://github.com/tajmone/pandoc-goodies
+
+The CSS in this template reuses source code taken from the following projects:
+
+- GitHub Markdown CSS: Copyright © Sindre Sorhus, MIT License (MIT):
+  https://github.com/sindresorhus/github-markdown-css
+
+- Primer CSS: Copyright © 2016-2017 GitHub Inc., MIT License (MIT):
+  http://primercss.io/
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The MIT License
+
+Copyright (c) Tristano Ajmone, 2017-2020 (github.com/tajmone/pandoc-goodies)
+Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
+Copyright (c) 2017 GitHub Inc.
+
+"GitHub Pandoc HTML5 Template" is Copyright (c) Tristano Ajmone, 2017-2020,
+released under the MIT License (MIT); it contains readaptations of substantial
+portions of the following third party softwares:
+
+(1) "GitHub Markdown CSS", Copyright (c) Sindre Sorhus, MIT License (MIT).
+(2) "Primer CSS", Copyright (c) 2016 GitHub Inc., MIT License (MIT).
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+==============================================================================-->
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Marat Bogatyrev" />
+  <meta name="dcterms.date" content="2025-11-06" />
+  <title>Report</title>
+  <style type="text/css">
+@charset "UTF-8";.markdown-body{-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%;color:#24292e;font-family:-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";font-size:16px;line-height:1.5;word-wrap:break-word;box-sizing:border-box;min-width:200px;max-width:980px;margin:0 auto;padding:45px}.markdown-body a{color:#0366d6;background-color:transparent;text-decoration:none;-webkit-text-decoration-skip:objects}.markdown-body a:active,.markdown-body a:hover{outline-width:0}.markdown-body a:hover{text-decoration:underline}.markdown-body a:not([href]){color:inherit;text-decoration:none}.markdown-body strong{font-weight:600}.markdown-body h1,.markdown-body h2,.markdown-body h3,.markdown-body h4,.markdown-body h5,.markdown-body h6{margin-top:24px;margin-bottom:16px;font-weight:600;line-height:1.25}.markdown-body h1{font-size:2em;margin:.67em 0;padding-bottom:.3em;border-bottom:1px solid #eaecef}.markdown-body h2{padding-bottom:.3em;font-size:1.5em;border-bottom:1px solid #eaecef}.markdown-body h3{font-size:1.25em}.markdown-body h4{font-size:1em}.markdown-body h5{font-size:.875em}.markdown-body h6{font-size:.85em;color:#6a737d}.markdown-body img{border-style:none}.markdown-body svg:not(:root){overflow:hidden}.markdown-body hr{box-sizing:content-box;height:.25em;margin:24px 0;padding:0;overflow:hidden;background-color:#e1e4e8;border:0}.markdown-body hr::before{display:table;content:""}.markdown-body hr::after{display:table;clear:both;content:""}.markdown-body input{margin:0;overflow:visible;font:inherit;font-family:inherit;font-size:inherit;line-height:inherit}.markdown-body [type=checkbox]{box-sizing:border-box;padding:0}.markdown-body *{box-sizing:border-box}.markdown-body blockquote{margin:0}.markdown-body ol,.markdown-body ul{padding-left:2em}.markdown-body ol ol,.markdown-body ul ol{list-style-type:lower-roman}.markdown-body ol ol,.markdown-body ol ul,.markdown-body ul ol,.markdown-body ul ul{margin-top:0;margin-bottom:0}.markdown-body ol ol ol,.markdown-body ol ul ol,.markdown-body ul ol ol,.markdown-body ul ul ol{list-style-type:lower-alpha}.markdown-body li>p{margin-top:16px}.markdown-body li+li{margin-top:.25em}.markdown-body dd{margin-left:0}.markdown-body dl{padding:0}.markdown-body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:600}.markdown-body dl dd{padding:0 16px;margin-bottom:16px}.markdown-body code{font-family:SFMono-Regular,Consolas,"Liberation Mono",Menlo,Courier,monospace}.markdown-body pre{font:12px SFMono-Regular,Consolas,"Liberation Mono",Menlo,Courier,monospace;word-wrap:normal}.markdown-body blockquote,.markdown-body dl,.markdown-body ol,.markdown-body p,.markdown-body pre,.markdown-body table,.markdown-body ul{margin-top:0;margin-bottom:16px}.markdown-body blockquote{padding:0 1em;color:#6a737d;border-left:.25em solid #dfe2e5}.markdown-body blockquote>:first-child{margin-top:0}.markdown-body blockquote>:last-child{margin-bottom:0}.markdown-body table{display:block;width:100%;overflow:auto;border-spacing:0;border-collapse:collapse}.markdown-body table th{font-weight:600}.markdown-body table td,.markdown-body table th{padding:6px 13px;border:1px solid #dfe2e5}.markdown-body table tr{background-color:#fff;border-top:1px solid #c6cbd1}.markdown-body table tr:nth-child(2n){background-color:#f6f8fa}.markdown-body img{max-width:100%;box-sizing:content-box;background-color:#fff}.markdown-body code{padding:.2em 0;margin:0;font-size:85%;background-color:rgba(27,31,35,.05);border-radius:3px}.markdown-body code::after,.markdown-body code::before{letter-spacing:-.2em;content:" "}.markdown-body pre>code{padding:0;margin:0;font-size:100%;word-break:normal;white-space:pre;background:0 0;border:0}.markdown-body .highlight{margin-bottom:16px}.markdown-body .highlight pre{margin-bottom:0;word-break:normal}.markdown-body .highlight pre,.markdown-body pre{padding:16px;overflow:auto;font-size:85%;line-height:1.45;background-color:#f6f8fa;border-radius:3px}.markdown-body pre code{display:inline;max-width:auto;padding:0;margin:0;overflow:visible;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}.markdown-body pre code::after,.markdown-body pre code::before{content:normal}.markdown-body .full-commit .btn-outline:not(:disabled):hover{color:#005cc5;border-color:#005cc5}.markdown-body kbd{box-shadow:inset 0 -1px 0 #959da5;display:inline-block;padding:3px 5px;font:11px/10px SFMono-Regular,Consolas,"Liberation Mono",Menlo,Courier,monospace;color:#444d56;vertical-align:middle;background-color:#fcfcfc;border:1px solid #c6cbd1;border-bottom-color:#959da5;border-radius:3px;box-shadow:inset 0 -1px 0 #959da5}.markdown-body :checked+.radio-label{position:relative;z-index:1;border-color:#0366d6}.markdown-body .task-list-item{list-style-type:none}.markdown-body .task-list-item+.task-list-item{margin-top:3px}.markdown-body .task-list-item input{margin:0 .2em .25em -1.6em;vertical-align:middle}.markdown-body::before{display:table;content:""}.markdown-body::after{display:table;clear:both;content:""}.markdown-body>:first-child{margin-top:0!important}.markdown-body>:last-child{margin-bottom:0!important}.Alert,.Error,.Note,.Success,.Warning{padding:11px;margin-bottom:24px;border-style:solid;border-width:1px;border-radius:4px}.Alert p,.Error p,.Note p,.Success p,.Warning p{margin-top:0}.Alert p:last-child,.Error p:last-child,.Note p:last-child,.Success p:last-child,.Warning p:last-child{margin-bottom:0}.Alert{color:#246;background-color:#e2eef9;border-color:#bac6d3}.Warning{color:#4c4a42;background-color:#fff9ea;border-color:#dfd8c2}.Error{color:#911;background-color:#fcdede;border-color:#d2b2b2}.Success{color:#22662c;background-color:#e2f9e5;border-color:#bad3be}.Note{color:#2f363d;background-color:#f6f8fa;border-color:#d5d8da}.Alert h1,.Alert h2,.Alert h3,.Alert h4,.Alert h5,.Alert h6{color:#246;margin-bottom:0}.Warning h1,.Warning h2,.Warning h3,.Warning h4,.Warning h5,.Warning h6{color:#4c4a42;margin-bottom:0}.Error h1,.Error h2,.Error h3,.Error h4,.Error h5,.Error h6{color:#911;margin-bottom:0}.Success h1,.Success h2,.Success h3,.Success h4,.Success h5,.Success h6{color:#22662c;margin-bottom:0}.Note h1,.Note h2,.Note h3,.Note h4,.Note h5,.Note h6{color:#2f363d;margin-bottom:0}.Alert h1:first-child,.Alert h2:first-child,.Alert h3:first-child,.Alert h4:first-child,.Alert h5:first-child,.Alert h6:first-child,.Error h1:first-child,.Error h2:first-child,.Error h3:first-child,.Error h4:first-child,.Error h5:first-child,.Error h6:first-child,.Note h1:first-child,.Note h2:first-child,.Note h3:first-child,.Note h4:first-child,.Note h5:first-child,.Note h6:first-child,.Success h1:first-child,.Success h2:first-child,.Success h3:first-child,.Success h4:first-child,.Success h5:first-child,.Success h6:first-child,.Warning h1:first-child,.Warning h2:first-child,.Warning h3:first-child,.Warning h4:first-child,.Warning h5:first-child,.Warning h6:first-child{margin-top:0}h1.title,p.subtitle{text-align:center}h1.title.followed-by-subtitle{margin-bottom:0}p.subtitle{font-size:1.5em;font-weight:600;line-height:1.25;margin-top:0;margin-bottom:16px;padding-bottom:.3em}div.line-block{white-space:pre-line}
+</style>
+  <style type="text/css">code{white-space: pre;}</style>
+  <style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+<article class="markdown-body">
+<header>
+<h1 class="title">Report</h1>
+<p class="author">Marat Bogatyrev</p>
+<p class="date">06 November 2025</p>
+</header>
+<hr>
+<nav id="TOC">
+<h1 class="toc-title">Contents</h1>
+<ul>
+<li><a href="#задание-1-анализ-расхождений-между-планом-и-реальным-выполнением-запроса" id="toc-задание-1-анализ-расхождений-между-планом-и-реальным-выполнением-запроса">Задание
+1 — Анализ расхождений между планом и реальным выполнением запроса</a>
+<ul>
+<li><a href="#sql-запрос-и-описание-схемы" id="toc-sql-запрос-и-описание-схемы">1. SQL-запрос и описание
+схемы</a></li>
+<li><a href="#вывод-плана-запроса" id="toc-вывод-плана-запроса">2. Вывод
+плана запроса</a></li>
+<li><a href="#наблюдения" id="toc-наблюдения">3. Наблюдения</a></li>
+</ul></li>
+<li><a href="#задание-2-оптимизация-запроса-к-таблице-payments" id="toc-задание-2-оптимизация-запроса-к-таблице-payments">Задание 2 —
+Оптимизация запроса к таблице <code>payments</code></a>
+<ul>
+<li><a href="#описание-задачи" id="toc-описание-задачи">1. Описание
+задачи</a></li>
+<li><a href="#структура-таблиц-и-подготовка-данных" id="toc-структура-таблиц-и-подготовка-данных">2. Структура таблиц и
+подготовка данных</a></li>
+<li><a href="#план-до-оптимизации" id="toc-план-до-оптимизации">3. План
+до оптимизации</a></li>
+<li><a href="#после-частичного-индекса-payments_v2" id="toc-после-частичного-индекса-payments_v2">4. После частичного
+индекса (<code>payments_v2</code>)</a></li>
+<li><a href="#после-покрывающего-индекса-payments_v3" id="toc-после-покрывающего-индекса-payments_v3">5. После покрывающего
+индекса (<code>payments_v3</code>)</a></li>
+<li><a href="#сравнение-результатов" id="toc-сравнение-результатов">6.
+Сравнение результатов</a></li>
+<li><a href="#вывод-и-рекомендации" id="toc-вывод-и-рекомендации">7.
+Вывод и рекомендации</a></li>
+</ul></li>
+<li><a href="#задание-3-тюнинг-запроса-с-coalesce" id="toc-задание-3-тюнинг-запроса-с-coalesce">Задание 3 — Тюнинг запроса
+с COALESCE</a>
+<ul>
+<li><a href="#описание-задачи-1" id="toc-описание-задачи-1">1. Описание
+задачи</a></li>
+<li><a href="#структура-таблиц-и-подготовка-данных-1" id="toc-структура-таблиц-и-подготовка-данных-1">2. Структура таблиц и
+подготовка данных</a></li>
+<li><a href="#план-до-оптимизации-1" id="toc-план-до-оптимизации-1">3.
+План до оптимизации</a></li>
+<li><a href="#после-оптимизации" id="toc-после-оптимизации">4. После
+оптимизации</a></li>
+<li><a href="#сравнение-результатов-1" id="toc-сравнение-результатов-1">5. Сравнение результатов</a></li>
+<li><a href="#изменения-и-влияние" id="toc-изменения-и-влияние">6.
+Изменения и влияние</a></li>
+<li><a href="#вывод-и-рекомендации-1" id="toc-вывод-и-рекомендации-1">7.
+Вывод и рекомендации</a></li>
+</ul></li>
+</ul>
+</nav>
+<hr>
+<blockquote>
+<p><strong>ВНИМАНИЕ</strong>.<br />
+Все тесты выполнялись на тестовом стенде (Docker-окружение). Их можно
+полностью воспроизвести, воспользовавшись <a href="https://github.com/boosterKRD/pg_performance_tasks/blob/main/README.md">репозиторием</a>.<br />
+На тестовом стенде все relation были полностью загружены в
+shared_buffers с помощью pg_prewarm, чтобы исключить влияние I/O и
+оценивать чисто CPU-bound исполнение. Это позволило использовать время
+выполнения запросов как ориентир, хотя такой подход не является best
+practice <code>(in buffers we trust)</code>.</p>
+</blockquote>
+<h1 id="задание-1-анализ-расхождений-между-планом-и-реальным-выполнением-запроса">Задание
+1 — Анализ расхождений между планом и реальным выполнением запроса</h1>
+<hr />
+<h2 id="sql-запрос-и-описание-схемы">1. SQL-запрос и описание схемы</h2>
+<p><strong>Схема (заимствована из Задания 3, с минимальными
+правками):</strong></p>
+<ul>
+<li><strong>Таблица <code>experiment_logs_v2</code> с отлюченным
+autovacuum:</strong></li>
+</ul>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> experiment_logs_v2 (</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span>            bigserial <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    count_checked <span class="dt">integer</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    item_id       <span class="dt">integer</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    grp_type      text,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    item_name     text,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    region        text,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    message       text,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    created_at    <span class="dt">timestamp</span> <span class="kw">without</span> <span class="dt">time</span> <span class="dt">zone</span>,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    severity      text,</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    tags          text[]</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>) <span class="kw">WITH</span> (autovacuum_enabled <span class="op">=</span> <span class="kw">false</span>);</span></code></pre></div>
+<ul>
+<li><strong>Индекс (под запрос агрегирования):</strong></li>
+</ul>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> el_gnr_item_idx</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">ON</span> experiment_logs_v2 (item_name, grp_type, region, item_id)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  INCLUDE (count_checked)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">WHERE</span> grp_type <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span>;</span></code></pre></div>
+<p>Тестовая таблица содержит <strong>2 млн строк</strong>. После вставки
+выполняется только <code>ANALYZE</code>, <strong>без VACUUM</strong>,
+чтобы страницы не были помечены как <em>all-visible</em> в visibility
+map.</p>
+<ul>
+<li><strong>Запрос для воспроизведения:</strong></li>
+</ul>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">EXPLAIN</span> (<span class="kw">ANALYZE</span>, BUFFERS, <span class="kw">SUMMARY</span>, SETTINGS, MEMORY)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  el.grp_type <span class="kw">AS</span> group_type,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">COALESCE</span>(el.item_name, <span class="st">&#39;Unnamed&#39;</span>) <span class="kw">AS</span> item_name,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">COALESCE</span>(el.region, <span class="st">&#39;N/A&#39;</span>) <span class="kw">AS</span> region_code,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">SUM</span>(el.count_checked) <span class="kw">AS</span> total_checked,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">COUNT</span>(<span class="kw">DISTINCT</span> el.item_id) <span class="kw">AS</span> unique_items</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> experiment_logs_v2 el</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> el.grp_type <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> el.item_name, el.grp_type, el.region</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> <span class="fu">SUM</span>(el.count_checked) <span class="kw">DESC</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="kw">LIMIT</span> <span class="dv">100</span>;</span></code></pre></div>
+<hr />
+<h2 id="вывод-плана-запроса">2. Вывод плана запроса</h2>
+<p><strong>До <code>VACUUM</code> (VM не all-visible):</strong></p>
+<pre class="text"><code>Limit  (cost=182097.65..182097.90 rows=100 width=109) (actual time=1697.274..1697.280 rows=100 loops=1)
+  Buffers: shared hit=1611206
+  -&gt;  Sort  (cost=182097.65..183646.71 rows=619625 width=109) (actual time=1697.273..1697.276 rows=100 loops=1)
+        Sort Key: (sum(count_checked)) DESC
+        Sort Method: top-N heapsort  Memory: 46kB
+        Buffers: shared hit=1611206
+        -&gt;  GroupAggregate  (cost=0.43..158416.02 rows=619625 width=109) (actual time=0.020..1554.563 rows=1599707 loops=1)
+              Group Key: item_name, grp_type, region
+              Buffers: shared hit=1611203
+              -&gt;  Index Only Scan using el_gnr_item_idx on experiment_logs_v2 el  (cost=0.43..132254.66 rows=1597209 width=37) (actual time=0.013..1234.335 rows=1599780 loops=1)
+                    Heap Fetches: 1599780
+                    Buffers: shared hit=1611203
+Settings: effective_cache_size = &#39;3GB&#39;, work_mem = &#39;14MB&#39;, random_page_cost = &#39;1.1&#39;, jit = &#39;off&#39;
+Planning:
+  Buffers: shared hit=2
+  Memory: used=31kB  allocated=32kB
+Planning Time: 0.043 ms
+Execution Time: 1697.299 ms</code></pre>
+<p><strong>После <code>VACUUM</code> (страницы
+all-visible):</strong></p>
+<pre class="text"><code>Limit  (cost=88723.43..88723.68 rows=100 width=109) (actual time=613.218..613.225 rows=100 loops=1)
+  Buffers: shared hit=1061571
+  -&gt;  Sort  (cost=88723.43..90392.34 rows=667562 width=109) (actual time=613.217..613.220 rows=100 loops=1)
+        Sort Key: (sum(count_checked)) DESC
+        Sort Method: top-N heapsort  Memory: 46kB
+        Buffers: shared hit=1061571
+        -&gt;  GroupAggregate  (cost=0.43..63209.69 rows=667562 width=109) (actual time=0.015..470.226 rows=1599707 loops=1)
+              Group Key: item_name, grp_type, region
+              Buffers: shared hit=1061571
+              -&gt;  Index Only Scan using el_gnr_item_idx on experiment_logs_v2 el  (cost=0.43..36583.96 rows=1596009 width=37) (actual time=0.010..157.112 rows=1599780 loops=1)
+                    Heap Fetches: 0
+                    Buffers: shared hit=1061571
+Settings: effective_cache_size = &#39;3GB&#39;, work_mem = &#39;14MB&#39;, random_page_cost = &#39;1.1&#39;, jit = &#39;off&#39;
+Planning:
+  Buffers: shared hit=39
+  Memory: used=30kB  allocated=64kB
+Planning Time: 0.103 ms
+Execution Time: 613.249 ms</code></pre>
+<hr />
+<h2 id="наблюдения">3. Наблюдения</h2>
+<ul>
+<li>Узел плана <strong>одинаковый</strong> в обоих случаях:
+<code>Index Only Scan</code>.</li>
+<li>До <code>VACUUM</code> выполняются <strong>heap-чтения</strong>
+(<code>Heap Fetches ≈ 1.6 млн</code>), время выполнения ~1.7 с.</li>
+<li>После <code>VACUUM</code> heap-чтений <strong>нет</strong>
+(<code>Heap Fetches = 0</code>), время сокращается до ~0.6 с.</li>
+<li>Разница не связана со статистикой, а вызвана состоянием
+<em>visibility map</em>: пока страницы не all-visible, PostgreSQL
+вынужден обращаться к heap.</li>
+<li>Следовательно, <code>Index Only Scan</code> в плане <strong>не
+гарантирует</strong>, что данные читаются только из индекса.</li>
+</ul>
+<h1 id="задание-2-оптимизация-запроса-к-таблице-payments">Задание 2 —
+Оптимизация запроса к таблице <code>payments</code></h1>
+<hr />
+<h2 id="описание-задачи">1. Описание задачи</h2>
+<p>Цель — проанализировать и оптимизировать выполнение запроса:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> narrative, amount, <span class="dt">date</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> payments t</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> status <span class="op">=</span> <span class="st">&#39;PENDING&#39;</span> <span class="kw">AND</span> amount <span class="op">=</span> <span class="dv">93087</span>;</span></code></pre></div>
+<hr />
+<h2 id="структура-таблиц-и-подготовка-данных">2. Структура таблиц и
+подготовка данных</h2>
+<p>Для сравнения производительности были созданы три версии таблицы:</p>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 78%" />
+</colgroup>
+<thead>
+<tr>
+<th>Таблица</th>
+<th>Особенности</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>payments</code></td>
+<td>исходная, поле <code>status</code> — <code>text</code></td>
+</tr>
+<tr>
+<td><code>payments_v2</code></td>
+<td>поле <code>status</code> — <code>ENUM</code> + частичный индекс</td>
+</tr>
+<tr>
+<td><code>payments_v3</code></td>
+<td>поле <code>status</code> — <code>ENUM</code> + частичный покрывающий
+индекс</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Тестовая таблица содержит <strong>3 млн строк</strong>.<br />
+</li>
+<li>PENDING — это активные, ещё не завершённые платежи, их примерно 1%
+от общего числа строк.</li>
+<li>Кроме того, около 0.1 % строк имеют amount = 93087, чтобы таких
+записей было достаточно для выборки, но они по-прежнему оставались
+редким случаем, имитируя реальные распределения сумм платежей.</li>
+</ul>
+<blockquote>
+<p>Тип ENUM выбран для колонки status — для небольшой экономии места и
+строгой типизации, исключающей некорректные значения, которые может
+прислать приложение.</p>
+</blockquote>
+<div class="sourceCode" id="cb7"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TYPE</span> payment_status <span class="kw">AS</span> ENUM (<span class="st">&#39;PENDING&#39;</span>,<span class="st">&#39;COMPLETED&#39;</span>,<span class="st">&#39;FAILED&#39;</span>,<span class="st">&#39;CANCELED&#39;</span>);</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> payments_v2_pending_amount_idx <span class="co">-- частичный индекс </span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">ON</span> payments_v2 (amount)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">WHERE</span> status <span class="op">=</span> <span class="st">&#39;PENDING&#39;</span>;</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> payments_v3_pending_amount_idx <span class="co">-- частичный покрывающий индекс</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="kw">ON</span> payments_v3 (amount)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  INCLUDE (<span class="dt">date</span>, narrative)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  <span class="kw">WHERE</span> status <span class="op">=</span> <span class="st">&#39;PENDING&#39;</span>;</span></code></pre></div>
+<hr />
+<h2 id="план-до-оптимизации">3. План до оптимизации</h2>
+<pre class="text"><code> Gather  (cost=1000.00..82244.34 rows=484 width=27) (actual time=0.869..69.739 rows=512 loops=1)
+   Workers Planned: 2
+   Workers Launched: 2
+   Buffers: shared hit=62446
+   -&gt;  Parallel Seq Scan on payments  (cost=0.00..81195.94 rows=202 width=27) (actual time=0.292..65.518 rows=171 loops=3)
+         Filter: ((status = &#39;PENDING&#39;::text) AND (amount = 93087))
+         Rows Removed by Filter: 999829
+         Buffers: shared hit=62446
+ Settings: effective_cache_size = &#39;3GB&#39;, work_mem = &#39;14MB&#39;, random_page_cost = &#39;1.1&#39;, jit = &#39;off&#39;
+ Planning:
+   Buffers: shared hit=34 read=4 dirtied=2
+   Memory: used=12kB  allocated=16kB
+ Planning Time: 0.212 ms
+ Execution Time: 69.774 ms</code></pre>
+<hr />
+<h2 id="после-частичного-индекса-payments_v2">4. После частичного
+индекса (<code>payments_v2</code>)</h2>
+<pre class="text"><code> Index Scan using payments_v2_pending_amount_idx on payments_v2  (cost=0.42..603.84 rows=540 width=27) (actual time=0.009..0.544 rows=512 loops=1)
+   Index Cond: (amount = 93087)
+   Buffers: shared hit=513
+ Settings: effective_cache_size = &#39;3GB&#39;, work_mem = &#39;14MB&#39;, random_page_cost = &#39;1.1&#39;, jit = &#39;off&#39;
+ Planning:
+   Buffers: shared hit=33 read=3 dirtied=1
+   Memory: used=15kB  allocated=16kB
+ Planning Time: 0.265 ms
+ Execution Time: 0.561 ms</code></pre>
+<hr />
+<h2 id="после-покрывающего-индекса-payments_v3">5. После покрывающего
+индекса (<code>payments_v3</code>)</h2>
+<pre class="text"><code> Index Only Scan using payments_v3_pending_amount_idx on payments_v3  (cost=0.42..9.89 rows=352 width=27) (actual time=0.068..0.104 rows=512 loops=1)
+   Index Cond: (amount = 93087)
+   Heap Fetches: 0
+   Buffers: shared hit=7 read=2
+ Settings: effective_cache_size = &#39;3GB&#39;, work_mem = &#39;14MB&#39;, random_page_cost = &#39;1.1&#39;, jit = &#39;off&#39;
+ Planning:
+   Buffers: shared hit=27 read=3 dirtied=2
+   Memory: used=16kB  allocated=16kB
+ Planning Time: 0.177 ms
+ Execution Time: 0.119 ms</code></pre>
+<hr />
+<h2 id="сравнение-результатов">6. Сравнение результатов</h2>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 28%" />
+<col style="width: 26%" />
+<col style="width: 15%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th>Таблица</th>
+<th>Индекс</th>
+<th>Метод доступа</th>
+<th>Время (мс).</th>
+<th>Buffers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>payments</code></td>
+<td>—</td>
+<td>Seq Scan</td>
+<td><strong>69.8</strong></td>
+<td>62446</td>
+</tr>
+<tr>
+<td><code>payments_v2</code></td>
+<td>partial (<code>amount</code>)</td>
+<td>Bitmap Heap Scan</td>
+<td><strong>0.6</strong></td>
+<td>512</td>
+</tr>
+<tr>
+<td><code>payments_v3</code></td>
+<td>partial + INCLUDE</td>
+<td>Index Only Scan</td>
+<td><strong>0.12</strong></td>
+<td>9</td>
+</tr>
+</tbody>
+</table>
+<h2 id="вывод-и-рекомендации">7. Вывод и рекомендации</h2>
+<p>Для ускорения запросов по status=‘PENDING’ и amount рассмотрены два
+варианта индекса:</p>
+<ul>
+<li><code>CREATE INDEX payments_pending_amount_idx ON payments (amount) WHERE status = &#39;PENDING&#39;;</code>
+<ul>
+<li>Использовать, если запросы редкие можем позволить себе прочитать
+heap или PENDING-данные живут недолго.</li>
+<li>Компактный индекс, минимальные накладные расходы, ускоряет выборку в
+десятки раз.</li>
+</ul></li>
+<li><code>CREATE INDEX payments_pending_amount_inc_idx ON payments (amount) INCLUDE (date, narrative) WHERE status = &#39;PENDING&#39;;</code>
+<ul>
+<li>Использовать, если запросы выполняются часто и таблица активно
+читается. Может дать Index Only Scan, но только если VACUUM успел
+обновить visibility map.</li>
+</ul>
+<blockquote>
+<p>Если PENDING — новые строки (ещё не проходил vacuum), Index Only Scan
+не сработает, и выгоды не будет — только дополнительные накладные
+расходы на обслуживание индекса.</p>
+</blockquote></li>
+</ul>
+<h3 id="итог">Итог</h3>
+<p>В реальной системе платёж со статусом PENDING обычно «живёт»
+минуты–часы, поэтому VACUUM не успевает сделать страницы all-visible в
+больших таблицах. Принудительно запускать autovacuum каждые 10–15 минут
+имеет смысл лишь в редких случаях это увеличит read amplification и
+создаст лишнюю нагрузку.</p>
+<p>Для таких данных индекс с INCLUDE не даёт преимуществ, а чаще всего
+только вредит.</p>
+<hr />
+<h1 id="задание-3-тюнинг-запроса-с-coalesce">Задание 3 — Тюнинг запроса
+с COALESCE</h1>
+<hr />
+<h2 id="описание-задачи-1">1. Описание задачи</h2>
+<p>Цель — оптимизировать агрегирующий запрос с подзапросом и функцией
+<code>COALESCE</code>, чтобы сократить время выполнения и снизить
+нагрузку на CPU/I/O.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> sub.grp <span class="kw">AS</span> group_type,</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>       sub.name <span class="kw">AS</span> item_name,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>       sub.region <span class="kw">AS</span> region_code,</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>       sub.total_checked,</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>       sub.unique_items</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> (</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">SELECT</span> <span class="fu">COALESCE</span>(el.grp_type, <span class="st">&#39;UNKNOWN&#39;</span>) <span class="kw">AS</span> grp,</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>           <span class="fu">COALESCE</span>(el.item_name, <span class="st">&#39;Unnamed&#39;</span>) <span class="kw">AS</span> name,</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>           <span class="fu">COALESCE</span>(el.region, <span class="st">&#39;N/A&#39;</span>) <span class="kw">AS</span> region,</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>           <span class="fu">SUM</span>(el.count_checked) <span class="kw">AS</span> total_checked,</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>           <span class="fu">COUNT</span>(<span class="kw">DISTINCT</span> el.item_id) <span class="kw">AS</span> unique_items</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">FROM</span> experiment_logs el</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>    <span class="kw">WHERE</span> el.grp_type <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">GROUP</span> <span class="kw">BY</span> el.grp_type, el.item_name, el.region</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>) <span class="kw">AS</span> sub</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> sub.total_checked <span class="kw">DESC</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a><span class="kw">LIMIT</span> <span class="dv">100</span>;</span></code></pre></div>
+<hr />
+<h2 id="структура-таблиц-и-подготовка-данных-1">2. Структура таблиц и
+подготовка данных</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 75%" />
+</colgroup>
+<thead>
+<tr>
+<th>Таблица</th>
+<th>Особенности</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>experiment_logs</code></td>
+<td>исходная, без индексов</td>
+</tr>
+<tr>
+<td><code>experiment_logs_v2</code></td>
+<td>добавлен частичный составной индекс с INCLUDE + переписан
+запрос</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb12"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- Добавлен индекс</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> el_gnr_item_idx</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">ON</span> experiment_logs_v2 (item_name, grp_type, region, item_id)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  INCLUDE (count_checked)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">WHERE</span> grp_type <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span>;</span></code></pre></div>
+<ul>
+<li>Тестовые таблицы содержит по <strong>2.5 млн строк</strong>. , 20%
+строк с grp_type IS NULL.</li>
+</ul>
+<hr />
+<h2 id="план-до-оптимизации-1">3. План до оптимизации</h2>
+<pre class="text"><code> Limit  (cost=447767.92..447768.17 rows=100 width=112) (actual time=5509.422..5509.428 rows=100 loops=1)
+   Buffers: shared hit=108705, temp read=12242 written=12253
+   -&gt;  Sort  (cost=447767.92..449634.20 rows=746514 width=112) (actual time=5509.421..5509.425 rows=100 loops=1)
+         Sort Key: sub.total_checked DESC
+         Sort Method: top-N heapsort  Memory: 37kB
+         Buffers: shared hit=108705, temp read=12242 written=12253
+         -&gt;  Subquery Scan on sub  (cost=374383.81..419236.69 rows=746514 width=112) (actual time=3667.528..5338.740 rows=2000760 loops=1)
+               Buffers: shared hit=108702, temp read=12242 written=12253
+               -&gt;  GroupAggregate  (cost=374383.81..411771.55 rows=746514 width=141) (actual time=3667.527..5231.234 rows=2000760 loops=1)
+                     Group Key: el.grp_type, el.item_name, el.region
+                     Buffers: shared hit=108702, temp read=12242 written=12253
+                     -&gt;  Sort  (cost=374383.81..379370.91 rows=1994840 width=37) (actual time=3667.518..4817.333 rows=2000865 loops=1)
+                           Sort Key: el.grp_type, el.item_name, el.region, el.item_id
+                           Sort Method: external merge  Disk: 97936kB
+                           Buffers: shared hit=108702, temp read=12242 written=12253
+                           -&gt;  Seq Scan on experiment_logs el  (cost=0.00..133696.08 rows=1994840 width=37) (actual time=0.009..371.260 rows=2000865 loops=1)
+                                 Filter: (grp_type IS NOT NULL)
+                                 Rows Removed by Filter: 499135
+                                 Buffers: shared hit=108696
+ Planning:
+   Buffers: shared hit=62 read=6 dirtied=3
+ Planning Time: 0.731 ms
+ Execution Time: 5513.789 ms</code></pre>
+<hr />
+<h2 id="после-оптимизации">4. После оптимизации</h2>
+<p>Оптимизированный запрос</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    el.grp_type                       <span class="kw">AS</span> group_type,</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">COALESCE</span>(el.item_name, <span class="st">&#39;Unnamed&#39;</span>) <span class="kw">AS</span> item_name,</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">COALESCE</span>(el.region, <span class="st">&#39;N/A&#39;</span>)        <span class="kw">AS</span> region_code,</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">SUM</span>(el.count_checked)             <span class="kw">AS</span> total_checked,</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">COUNT</span>(<span class="kw">DISTINCT</span> el.item_id)        <span class="kw">AS</span> unique_items</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> experiment_logs_v2 <span class="kw">AS</span> el</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> el.grp_type <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    el.item_name,</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    el.grp_type,</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    el.region</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">SUM</span>(el.count_checked) <span class="kw">DESC</span></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a><span class="kw">LIMIT</span> <span class="dv">100</span>;</span></code></pre></div>
+<pre class="text"><code> Limit  (cost=105681.36..105681.61 rows=100 width=109) (actual time=735.401..735.408 rows=100 loops=1)
+   Buffers: shared hit=1454075 read=4
+   -&gt;  Sort  (cost=105681.36..107496.32 rows=725984 width=109) (actual time=735.399..735.402 rows=100 loops=1)
+         Sort Key: (sum(count_checked)) DESC
+         Sort Method: top-N heapsort  Memory: 48kB
+         Buffers: shared hit=1454075 read=4
+         -&gt;  GroupAggregate  (cost=0.43..77934.77 rows=725984 width=109) (actual time=0.299..563.310 rows=2000760 loops=1)
+               Group Key: item_name, grp_type, region
+               Buffers: shared hit=1454075 read=4
+               -&gt;  Index Only Scan using el_gnr_item_idx on experiment_logs_v2 el  (cost=0.43..45758.16 rows=1993342 width=37) (actual time=0.295..189.936 rows=2000865 loops=1)
+                     Heap Fetches: 0
+                     Buffers: shared hit=1454075 read=4
+ Settings: effective_cache_size = &#39;3GB&#39;, work_mem = &#39;14MB&#39;, random_page_cost = &#39;1.1&#39;, jit = &#39;off&#39;
+ Planning:
+   Buffers: shared hit=20 read=1 dirtied=1
+   Memory: used=29kB  allocated=32kB
+ Planning Time: 0.216 ms
+ Execution Time: 735.431 ms</code></pre>
+<hr />
+<h2 id="сравнение-результатов-1">5. Сравнение результатов</h2>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 17%" />
+<col style="width: 35%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th>Вариант</th>
+<th>Индекс</th>
+<th>Метод доступа</th>
+<th>Время (мс)</th>
+<th>Buffers</th>
+<th>Temp (MB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>До</td>
+<td>—</td>
+<td>Seq Scan + Sort</td>
+<td><strong>5513</strong></td>
+<td>108705</td>
+<td>~78</td>
+</tr>
+<tr>
+<td>После</td>
+<td>el_gnr_item_idx</td>
+<td>Index Only Scan + GroupAggregate</td>
+<td><strong>735</strong></td>
+<td>1454075</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Прирост производительности: <strong>≈7.5× быстрее</strong>, полное
+исключение временных файлов и heap-доступов.</p>
+</blockquote>
+<hr />
+<h2 id="изменения-и-влияние">6. Изменения и влияние</h2>
+<ul>
+<li>Убран внешний подзапрос: планировщик теперь сразу агрегирует по
+<code>GROUP BY</code>, без создания промежуточной CTE/Temp
+relation.<br />
+</li>
+<li>Добавлен частичный составной индекс <code>el_gnr_item_idx</code>,
+который обеспечивает <strong>Index Only Scan</strong> и минимизирует I/O
+— читается только индекс (он меньше таблицы). Благодаря
+предсортированности ключей в индексе планировщик выбирает
+<strong>GroupAggregate</strong> на индексном порядке и избегает полной
+сортировки всего датасета.</li>
+<li>Исключен не нужный <code>COALESCE(el.grp_type, &#39;UNKNOWN&#39;)</code> так
+как условие предиката уже исключает NULL -&gt;
+<code>el.grp_type IS NOT NULL</code>.</li>
+</ul>
+<hr />
+<h2 id="вывод-и-рекомендации-1">7. Вывод и рекомендации</h2>
+<ul>
+<li>Для агрегирующих отчётов по категориям (<code>item_name</code>,
+<code>region</code>, <code>grp_type</code>) использовать индекс в
+порядке группировки.<br />
+</li>
+<li>Проверять видимость страниц (<code>VACUUM</code> и
+<code>autovacuum</code>) — иначе Index Only Scan будет падать в Heap
+Fetch.<br />
+</li>
+<li>Основная причина высокой стоимости запроса — низкая избирательность
+предиката (el.grp_type IS NOT NULL): на первом этапе в обработку
+попадает почти весь объём данных, поэтому независимо от выбранного плана
+“стоимость” запроса остаётся высокой.</li>
+<li>Добавление индекса вызывает неизбежное <strong>замедление операций
+записи</strong>: нужно обновлять сам индекс, а также теряется
+возможность <strong>HOT-update</strong>, если изменяются его
+колонки.</li>
+</ul>
+<hr />
+</article>
+</body>
+</html>

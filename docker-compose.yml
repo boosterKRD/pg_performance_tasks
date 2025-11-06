@@ -1,0 +1,27 @@
+services:
+  pg:
+    image: postgres:17
+    container_name: pg17-test
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: testdb
+    volumes:
+      - ./initdb/task${TASK}.sql:/docker-entrypoint-initdb.d/task_initdb.sql:ro
+      - ./sql/task${TASK}.sql:/task.sql:ro
+    ports:
+      - "5444:5432"
+    command:
+      [
+        "postgres",
+        "-c","shared_buffers=1GB",
+        "-c","effective_cache_size=3GB",
+        "-c","work_mem=14MB",
+        "-c","autovacuum_analyze_scale_factor=0.01",
+        "-c","autovacuum_vacuum_scale_factor=0.05",
+        "-c","random_page_cost=1.1",
+        "-c","effective_cache_size=3GB",
+        "-c","jit=off",
+        "-c","maratos.scale=${SCALE:-1000000}"
+      ]
+    mem_limit: "3g"
