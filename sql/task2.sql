@@ -1,10 +1,11 @@
 \o /dev/null
--- \echo '=== Prewarm table and index into shared buffers ==='
+-- \echo '=== PREWARM: loading tables and indexes into shared_buffers (pg_prewarm ==='
 SELECT pg_prewarm('payments', mode := 'buffer');
 SELECT pg_prewarm('payments_v2', mode := 'buffer');
 SELECT pg_prewarm('payments_v2_pending_amount_idx', mode := 'buffer');
 SELECT pg_prewarm('payments_v3_pending_amount_idx', mode := 'buffer');
 
+-- \echo '=== Checking: relation share in buffers === '
 SELECT  
     c.relname, pg_size_pretty(count(*) * 8192) AS buffered, 
     round(100.0 * count(*) / (SELECT setting FROM pg_settings WHERE name='shared_buffers')::integer,1) AS buffers_percent,
@@ -20,8 +21,7 @@ GROUP BY c.oid, c.relname
 ORDER BY 3 DESC;
 \o
 ----
-
-\echo '=== Starting EXPLAIN ANALYZE for 1 ==='
+\echo '=== RUN EXPLAIN ANALYZE #1: payments — baseline (expect Seq or Parallel Seq Scan) ==='
 
 EXPLAIN (ANALYZE, BUFFERS, SUMMARY, SETTINGS, MEMORY)
 SELECT narrative, amount, date
@@ -30,7 +30,7 @@ WHERE status = 'PENDING'
   AND amount = 93087;
 
 
-\echo '=== Starting EXPLAIN ANALYZE for 2 ==='
+\echo '=== RUN EXPLAIN ANALYZE#2: payments_v2 — partial index (amount WHERE status=''PENDING'') ==='
 
 EXPLAIN (ANALYZE, BUFFERS, SUMMARY, SETTINGS, MEMORY)
 SELECT narrative, amount, date
@@ -39,8 +39,7 @@ WHERE status = 'PENDING'
   AND amount = 93087;
 
 
-
-\echo '=== Starting EXPLAIN ANALYZE for 3 ==='
+\echo '===  RUN EXPLAIN ANALYZE #3: payments_v3 — covering partial index (INCLUDE) === '
 
 EXPLAIN (ANALYZE, BUFFERS, SUMMARY, SETTINGS, MEMORY)
 SELECT narrative, amount, date

@@ -81,7 +81,7 @@ SELECT
   (ARRAY['card','wallet','bank','cash'])[1+(random()*3)::int],
   (ARRAY['USD','EUR','GBP','RSD'])[1+(random()*3)::int],
   (ARRAY['US','GB','DE','RS','NL','CY'])[1+(random()*5)::int],
-  CASE WHEN random() < 0.001 THEN 93087     -- ~0.1% точно 93087
+  CASE WHEN random() < 0.001 THEN 93087     -- ~0.1% для 93087
        ELSE (10 + (random()*999990))::int
   END,
   (random()*500)::int,

@@ -1,8 +1,9 @@
 \o /dev/null
--- \echo '=== Prewarm table and index into shared buffers ==='
+-- \echo '=== PREWARM: loading tables and indexes into shared_buffers (pg_prewarm ==='
 SELECT pg_prewarm('experiment_logs', mode := 'buffer');
 SELECT pg_prewarm('el_gnr_item_idx', mode := 'buffer');
 
+-- \echo '=== Checking: relation share in buffers === '
 SELECT  
     c.relname, pg_size_pretty(count(*) * 8192) AS buffered, 
     round(100.0 * count(*) / (SELECT setting FROM pg_settings WHERE name='shared_buffers')::integer,1) AS buffers_percent,
@@ -20,7 +21,7 @@ ORDER BY 3 DESC;
 
 ----
 
-\echo '=== Starting EXPLAIN ANALYZE for COALESCE query (Original query) ==='
+\echo '=== Starting EXPLAIN ANALYZE for Original query with==='
 
 explain (ANALYZE, BUFFERS, SUMMARY)
 SELECT sub.grp AS group_type,
@@ -43,7 +44,7 @@ LIMIT 100;
 
 
 ---
-\echo '=== Starting EXPLAIN ANALYZE for Optimized query ==='
+\echo '=== Starting EXPLAIN ANALYZE for Optimized query with GroupAggregate ==='
 EXPLAIN (ANALYZE, BUFFERS, SUMMARY, SETTINGS, MEMORY)
 SELECT
   el.grp_type AS group_type,
@@ -56,6 +57,3 @@ WHERE el.grp_type IS NOT NULL
 GROUP BY el.item_name, el.grp_type, el.region
 ORDER BY SUM(el.count_checked) DESC
 LIMIT 100;
-
-SELECT relname, relpages FROM pg_class
-WHERE relname IN ('experiment_logs_v2', 'el_gnr_item_idx');

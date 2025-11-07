@@ -1,9 +1,10 @@
 
 \o /dev/null
--- \echo '=== Prewarm table and index into shared buffers ===222'
+-- \echo '=== PREWARM: loading tables and indexes into shared_buffers (pg_prewarm ==='
 SELECT pg_prewarm('experiment_logs_v2', mode := 'buffer');
 SELECT pg_prewarm('el_gnr_item_idx', mode := 'buffer');
 
+-- \echo '=== Checking: relation share in buffers === '
 SELECT  
     c.relname, pg_size_pretty(count(*) * 8192) AS buffered, 
     round(100.0 * count(*) / (SELECT setting FROM pg_settings WHERE name='shared_buffers')::integer,1) AS buffers_percent,
