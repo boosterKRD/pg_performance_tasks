@@ -1,13 +1,12 @@
 ---
-title: "Отчёт по анализу и оптимизации SQL-запросов"
-author: "Марат Богатырев"
-date: "06 ноября 2025" # LC_TIME=C date +"%d %B %Y"
+title: "Report"
+author: Marat Bogatyrev
+date: "06 November 2025 " # LC_TIME=C date +"%d %B %Y"
 ...
 
 > **ВНИМАНИЕ**.  
 > Все тесты выполнялись на тестовом стенде (Docker-окружение). Их можно полностью воспроизвести, воспользовавшись [репозиторием](https://github.com/boosterKRD/pg_performance_tasks/blob/main/README.md).  
 > На тестовом стенде все relation были полностью загружены в shared_buffers с помощью pg_prewarm, чтобы исключить влияние I/O и оценивать чисто CPU-bound исполнение. Это позволило использовать время выполнения запросов как ориентир, хотя такой подход не является best practice `(in buffers we trust)`.
-
 
 
 # Задание 1 — Анализ расхождений между планом и реальным выполнением запроса
@@ -292,11 +291,14 @@ LIMIT 100;
 | `experiment_logs_v2` | добавлен частичный составной индекс с INCLUDE + переписан запрос |
 
 ```sql
--- Добавлен индекс
+-- Добавлен индекс и расширеная статистика 
 CREATE INDEX el_gnr_item_idx
   ON experiment_logs_v2 (item_name, grp_type, region, item_id)
   INCLUDE (count_checked)
   WHERE grp_type IS NOT NULL;
+
+-- Добавлена расширеная статистика 
+CREATE STATISTICS el_gnr_nd (ndistinct) ON item_name, grp_type, region FROM experiment_logs_v2;      
 ```
 
 - Тестовые таблицы содержит по **2.5 млн строк**.  , 20% строк с grp_type IS NULL.
@@ -306,29 +308,29 @@ CREATE INDEX el_gnr_item_idx
 ## 3. План до оптимизации
 
 ```text
- Limit  (cost=447767.92..447768.17 rows=100 width=112) (actual time=5509.422..5509.428 rows=100 loops=1)
-   Buffers: shared hit=108705, temp read=12242 written=12253
-   ->  Sort  (cost=447767.92..449634.20 rows=746514 width=112) (actual time=5509.421..5509.425 rows=100 loops=1)
+ Limit  (cost=419703.69..419703.94 rows=100 width=112) (actual time=5912.651..5912.658 rows=100 loops=1)
+   Buffers: shared hit=108479, temp read=11528 written=11539
+   ->  Sort  (cost=419703.69..420328.73 rows=250017 width=112) (actual time=5912.650..5912.653 rows=100 loops=1)
          Sort Key: sub.total_checked DESC
          Sort Method: top-N heapsort  Memory: 37kB
-         Buffers: shared hit=108705, temp read=12242 written=12253
-         ->  Subquery Scan on sub  (cost=374383.81..419236.69 rows=746514 width=112) (actual time=3667.528..5338.740 rows=2000760 loops=1)
-               Buffers: shared hit=108702, temp read=12242 written=12253
-               ->  GroupAggregate  (cost=374383.81..411771.55 rows=746514 width=141) (actual time=3667.527..5231.234 rows=2000760 loops=1)
+         Buffers: shared hit=108479, temp read=11528 written=11539
+         ->  Subquery Scan on sub  (cost=375113.32..410148.22 rows=250017 width=112) (actual time=4150.590..5806.517 rows=1217636 loops=1)
+               Buffers: shared hit=108476, temp read=11528 written=11539
+               ->  GroupAggregate  (cost=375113.32..407648.05 rows=250017 width=139) (actual time=4150.590..5740.046 rows=1217636 loops=1)
                      Group Key: el.grp_type, el.item_name, el.region
-                     Buffers: shared hit=108702, temp read=12242 written=12253
-                     ->  Sort  (cost=374383.81..379370.91 rows=1994840 width=37) (actual time=3667.518..4817.333 rows=2000865 loops=1)
+                     Buffers: shared hit=108476, temp read=11528 written=11539
+                     ->  Sort  (cost=375113.32..380119.08 rows=2002304 width=35) (actual time=4150.581..5384.763 rows=1999616 loops=1)
                            Sort Key: el.grp_type, el.item_name, el.region, el.item_id
-                           Sort Method: external merge  Disk: 97936kB
-                           Buffers: shared hit=108702, temp read=12242 written=12253
-                           ->  Seq Scan on experiment_logs el  (cost=0.00..133696.08 rows=1994840 width=37) (actual time=0.009..371.260 rows=2000865 loops=1)
+                           Sort Method: external merge  Disk: 92224kB
+                           Buffers: shared hit=108476, temp read=11528 written=11539
+                           ->  Seq Scan on experiment_logs el  (cost=0.00..133471.72 rows=2002304 width=35) (actual time=0.008..354.417 rows=1999616 loops=1)
                                  Filter: (grp_type IS NOT NULL)
-                                 Rows Removed by Filter: 499135
-                                 Buffers: shared hit=108696
+                                 Rows Removed by Filter: 500384
+                                 Buffers: shared hit=108470
  Planning:
-   Buffers: shared hit=62 read=6 dirtied=3
- Planning Time: 0.731 ms
- Execution Time: 5513.789 ms
+   Buffers: shared hit=61 read=6 dirtied=3
+ Planning Time: 0.335 ms
+ Execution Time: 5917.091 ms
 ```
 
 ---
@@ -355,24 +357,24 @@ LIMIT 100;
 ```
 
 ```text
- Limit  (cost=105681.36..105681.61 rows=100 width=109) (actual time=735.401..735.408 rows=100 loops=1)
-   Buffers: shared hit=1454075 read=4
-   ->  Sort  (cost=105681.36..107496.32 rows=725984 width=109) (actual time=735.399..735.402 rows=100 loops=1)
+ Limit  (cost=124421.69..124421.94 rows=100 width=107) (actual time=749.399..749.410 rows=100 loops=1)
+   Buffers: shared hit=1451564 read=4
+   ->  Sort  (cost=124421.69..127207.95 rows=1114501 width=107) (actual time=749.398..749.403 rows=100 loops=1)
          Sort Key: (sum(count_checked)) DESC
-         Sort Method: top-N heapsort  Memory: 48kB
-         Buffers: shared hit=1454075 read=4
-         ->  GroupAggregate  (cost=0.43..77934.77 rows=725984 width=109) (actual time=0.299..563.310 rows=2000760 loops=1)
+         Sort Method: top-N heapsort  Memory: 47kB
+         Buffers: shared hit=1451564 read=4
+         ->  GroupAggregate  (cost=0.43..81826.27 rows=1114501 width=107) (actual time=0.026..593.615 rows=1217636 loops=1)
                Group Key: item_name, grp_type, region
-               Buffers: shared hit=1454075 read=4
-               ->  Index Only Scan using el_gnr_item_idx on experiment_logs_v2 el  (cost=0.43..45758.16 rows=1993342 width=37) (actual time=0.295..189.936 rows=2000865 loops=1)
+               Buffers: shared hit=1451564 read=4
+               ->  Index Only Scan using el_gnr_item_idx on experiment_logs_v2 el  (cost=0.43..45757.11 rows=1993932 width=35) (actual time=0.019..214.954 rows=1999616 loops=1)
                      Heap Fetches: 0
-                     Buffers: shared hit=1454075 read=4
+                     Buffers: shared hit=1451564 read=4
  Settings: effective_cache_size = '3GB', work_mem = '14MB', random_page_cost = '1.1', jit = 'off'
  Planning:
-   Buffers: shared hit=20 read=1 dirtied=1
-   Memory: used=29kB  allocated=32kB
- Planning Time: 0.216 ms
- Execution Time: 735.431 ms
+   Buffers: shared hit=21 read=7 dirtied=2
+   Memory: used=30kB  allocated=32kB
+ Planning Time: 0.486 ms
+ Execution Time: 749.436 ms
 ```
 
 ---
@@ -401,6 +403,7 @@ LIMIT 100;
 - Для агрегирующих отчётов по категориям (`item_name`, `region`, `grp_type`) использовать индекс в порядке группировки.  
 - Проверять видимость страниц (`VACUUM` и `autovacuum`) — иначе Index Only Scan будет падать в Heap Fetch.  
 - Основная причина высокой стоимости запроса — низкая избирательность предиката (el.grp_type IS NOT NULL): на первом этапе в обработку попадает почти весь объём данных, поэтому независимо от выбранного плана "стоимость" запроса остаётся высокой.
+- Добавление NDISTINCT для (item_name, grp_type, region) помогло планировщику точнее оценить количество групп (~1.1M вместо ~200k). На сам план это не повлияло, но снижает риск, что он выберет неудачную стратегию, например хеш-агрегацию. Использовать стоит только тогда, когда реально видите ошибки в оценках и выборе неудачного плана (last line of defense).
 - Добавление индекса вызывает неизбежное **замедление операций записи**: нужно обновлять сам индекс, а также теряется возможность **HOT-update**, если изменяются его колонки.  
 
 ---

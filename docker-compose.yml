@@ -14,13 +14,12 @@ services:
     command:
       [
         "postgres",
-        "-c","shared_buffers=1GB",
+        "-c","shared_buffers=1500MB",
         "-c","effective_cache_size=3GB",
         "-c","work_mem=14MB",
         "-c","autovacuum_analyze_scale_factor=0.01",
         "-c","autovacuum_vacuum_scale_factor=0.05",
         "-c","random_page_cost=1.1",
-        "-c","effective_cache_size=3GB",
         "-c","jit=off",
         "-c","maratos.scale=${SCALE:-1000000}"
       ]
