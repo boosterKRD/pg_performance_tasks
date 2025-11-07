@@ -1,7 +1,7 @@
 ---
-title: "Report"
-author: Marat Bogatyrev
-date: "06 November 2025 " # LC_TIME=C date +"%d %B %Y"
+title: "Отчёт по анализу и оптимизации SQL-запросов"
+author: "Марат Богатырев"
+date: "06 ноября 2025" # LC_TIME=C date +"%d %B %Y"
 ...
 
 > **ВНИМАНИЕ**.  

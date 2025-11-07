@@ -15,6 +15,9 @@
 Для примера:
 
 ```bash
+git clone https://github.com/boosterKRD/pg_performance_tasks.git
+cd pg_performance_tasks
+
 make task1 SCALE=1000000
 make task2 SCALE=2000000
 make task3 SCALE=2500000
